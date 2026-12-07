@@ -8,6 +8,7 @@ Never edit anything in `.github/`.
 
 - Screens live in `src/pages`, one file per screen.
   Register each one in `src/app.tsx` and add it to `links` in `src/components/layout.tsx` if it belongs in the nav.
+  The header hides the nav when there is only one link, so a one-screen app shows just its name.
 - Shared components go in `src/components`. Merge classes with `cn` from `src/lib/cn.ts`.
 - Helpers go in `src/lib`.
   For data that should survive a reload, use `useStoredState` from `src/lib/use-stored-state.ts`.

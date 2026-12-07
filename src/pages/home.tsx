@@ -12,6 +12,11 @@ import {
 import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field";
 import { Input } from "@ui-sdk/react/input";
 import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@ui-sdk/react/segmented-control";
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -121,7 +126,7 @@ export const Home = () => {
           <Tabs defaultValue="buttons">
             <TabsList aria-label="Examples">
               <TabsTab value="buttons">Buttons</TabsTab>
-              <TabsTab value="about">About</TabsTab>
+              <TabsTab value="controls">Controls</TabsTab>
             </TabsList>
             <TabsPanel value="buttons" className="flex flex-wrap gap-2 pt-6">
               <Button data-variant="solid">
@@ -136,8 +141,13 @@ export const Home = () => {
                 <Trash2Icon aria-hidden="true" />
               </Button>
             </TabsPanel>
-            <TabsPanel value="about" className="pt-6 text-muted-foreground">
-              Swap this page for the real app.
+            <TabsPanel value="controls" className="pt-6">
+              <SegmentedControl defaultValue="list" aria-label="View">
+                <SegmentedControlIndicator />
+                <SegmentedControlItem value="list">List</SegmentedControlItem>
+                <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+                <SegmentedControlItem value="board">Board</SegmentedControlItem>
+              </SegmentedControl>
             </TabsPanel>
           </Tabs>
         </Card>

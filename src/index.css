@@ -332,6 +332,34 @@
     background: light-dark(#24a148, #42be65);
   }
 
+  [data-slot="segmented-control"] {
+    gap: 0;
+    padding: 0;
+    border-color: var(--ui-foreground);
+    background: transparent;
+  }
+
+  [data-slot="segmented-control-item"] {
+    height: 38px;
+    padding-inline: 16px;
+    border-radius: 0;
+    font-weight: 400;
+
+    &:hover:not([data-checked], [data-disabled]) {
+      background: var(--layer-hover);
+    }
+
+    &[data-checked] {
+      color: var(--ui-background);
+    }
+  }
+
+  [data-slot="segmented-control-indicator"] {
+    border: 0;
+    border-radius: 0;
+    background: var(--ui-foreground);
+  }
+
   [data-slot="tabs-list"] {
     border-bottom: 0;
   }
