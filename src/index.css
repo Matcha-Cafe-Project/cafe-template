@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: var(--color-zinc-900);
+  --color-accent-foreground: var(--color-white);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply min-h-dvh bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-accent: var(--color-zinc-100);
+      --color-accent-foreground: var(--color-zinc-900);
+    }
+  }
+}
