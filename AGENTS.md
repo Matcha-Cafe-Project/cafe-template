@@ -13,15 +13,31 @@ Never edit anything in `.github/`.
   For data that should survive a reload, use `useStoredState` from `src/lib/use-stored-state.ts`.
 - File names are kebab-case.
 
+## Look
+
+The app is styled after IBM's Carbon Design System: IBM Plex Sans, square corners, a dark 48px header, gray tiles, fields with a bottom border, and blue as the one accent.
+The theme lives in `src/index.css` and already covers light and dark mode.
+Keep that look and build new screens from the same pieces instead of inventing new styles.
+
+- Page titles use `<h1>` (light 42px). Section titles use `<h2>`, `<h3>` or `<h4>`, which are styled already.
+- Group content in `Card` from `src/components/card.tsx`. It is a gray tile with no border or shadow, and fields inside it turn white so they stand out.
+- Lay pages out with Tailwind on a 16px rhythm (`gap-4`, `p-4`, `gap-8`). Keep content left-aligned.
+- Use Tailwind theme colors only: `bg-background`, `text-foreground`, `bg-layer`, `bg-layer-hover`, `text-muted-foreground`, `border-border`, `bg-primary`, `text-primary-foreground`, `text-destructive`, `text-link`.
+  Don't add rounded corners, shadows or gradients.
+- A project may change the accent by setting `--ui-primary`, `--primary-hover` and `--primary-active` in `src/index.css` to a Carbon palette color, for example purple `#8a3ffc` / `#7c3dd6` / `#491d8b` or teal `#007d79` / `#006b68` / `#004144`.
+
 ## Components
 
 - Use UI SDK for anything interactive: buttons, fields, dialogs, menus, selects, tabs, toasts, sliders, date pickers and so on.
   Before using UI SDK, read `node_modules/@ui-sdk/react/docs/llms.txt`, then the page for each component you use in `node_modules/@ui-sdk/react/docs/components/`.
 - Import each component from its own entry, like `import { Button } from "@ui-sdk/react/button"`. There is no root import.
-- Its default look comes from `@ui-sdk/core/web.css` (imported in `src/index.css`). Use `data-variant="solid"` for the main action and `data-variant="destructive"` for dangerous ones.
-- Icons come from `lucide-react`.
-- For layout, use Tailwind with the theme colors: `bg-background`, `text-foreground`, `bg-muted`, `text-muted-foreground`, `border-border`, `bg-primary`, `text-primary-foreground`, `text-destructive`.
-  `src/components/card.tsx` is a plain surface for grouping content.
+- Buttons come in five kinds:
+  `data-variant="solid"` for the main action (blue), no variant for secondary actions (dark gray), `data-variant="outline"`, `data-variant="ghost"` for quiet actions, and `data-variant="destructive"` for dangerous ones (red).
+  An icon placed after the label sits at the button's right edge. An icon-only button needs an `aria-label`.
+- The UI SDK docs wrap parts in `<div data-slot="stack">` and `<div data-slot="row">`. Those aren't styled here, so use Tailwind flex classes instead.
+- In a dialog, put `DialogTitle` and `DialogDescription` first, then the content, then the actions in a `<footer>` (they become full-width buttons along the bottom, secondary first, main action last).
+  End with `<DialogClose aria-label="Close">` holding an `XIcon`; it sits in the top-right corner.
+- Icons come from `lucide-react`. They are drawn thinner and square to match Carbon.
 
 ## Rules
 
@@ -30,8 +46,7 @@ Never edit anything in `.github/`.
 - Keep `base: "./"` in `vite.config.ts`.
 - Give the project its own name in `index.html` (`<title>` and the description), in the header in `src/components/layout.tsx`, and in `README.md`.
   Replace the example home page with the real app.
-- Give it its own look in `src/index.css` by setting `--ui-primary` and `--ui-primary-foreground`, and `--ui-radius` if it fits.
-  Use `light-dark(<light>, <dark>)` for colors, so both light and dark mode keep working.
+- Use `light-dark(<light>, <dark>)` for any new color, so both light and dark mode keep working.
 - Add packages with `npm install <package>`, so `package-lock.json` stays in sync.
 - There is no backend.
   Anything people save lives in their own browser, and public APIs that allow browser requests are fine.

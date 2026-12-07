@@ -4,7 +4,7 @@ import { cn } from "../lib/cn.ts";
 
 export const Card = ({ className, ...props }: ComponentProps<"section">) => (
   <section
-    className={cn("rounded-xl border border-border bg-background p-6 shadow-sm", className)}
+    className={cn("bg-layer p-4 [--field:var(--field-on-layer)]", className)}
     {...props}
   />
 );
