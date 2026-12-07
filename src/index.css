@@ -1,23 +1,28 @@
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
+@import "@ui-sdk/core/web.css" layer(components);
 
-@theme {
-  --color-accent: var(--color-zinc-900);
-  --color-accent-foreground: var(--color-white);
+:root {
+  --ui-primary: var(--ui-foreground);
+  --ui-primary-foreground: var(--ui-background);
+  --ui-radius: 0.5rem;
+  --ui-font-size: 0.875rem;
+}
+
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-border: var(--ui-border);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-destructive: var(--ui-destructive);
+  --font-sans: var(--ui-font-sans);
 }
 
 @layer base {
-  :root {
-    color-scheme: light dark;
-  }
-
   body {
-    @apply min-h-dvh bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-accent: var(--color-zinc-100);
-      --color-accent-foreground: var(--color-zinc-900);
-    }
+    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
   }
 }

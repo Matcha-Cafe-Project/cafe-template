@@ -1,69 +1,75 @@
-import { useState } from "react";
+import { Button } from "@ui-sdk/react/button";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@ui-sdk/react/dialog";
+import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field";
+import { Input } from "@ui-sdk/react/input";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+import { XIcon } from "lucide-react";
 
-import { Button } from "../components/ui/button.tsx";
-import { Card, CardDescription, CardTitle } from "../components/ui/card.tsx";
-import { Dialog } from "../components/ui/dialog.tsx";
-import { Input } from "../components/ui/input.tsx";
-import { Tabs } from "../components/ui/tabs.tsx";
+import { Card } from "../components/card.tsx";
 import { useStoredState } from "../lib/use-stored-state.ts";
 
 export const Home = () => {
   const [name, setName] = useStoredState("name", "");
-  const [open, setOpen] = useState(false);
 
   return (
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Cafe Project</h1>
-        <p className="mt-2 text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 text-muted-foreground">
           A starting point for projects made by Manhattan Cafe.
         </p>
       </div>
 
-      <Card>
-        <CardTitle>Say hi</CardTitle>
-        <CardDescription>Your name is saved in this browser.</CardDescription>
-        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end">
-          <div className="flex-1">
-            <Input
-              label="Name"
-              placeholder="Who's there?"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-          </div>
-          <Button onClick={() => setOpen(true)} disabled={!name.trim()}>
+      <Card className="flex flex-col gap-4">
+        <Field>
+          <FieldLabel>Name</FieldLabel>
+          <Input placeholder="Who's there?" value={name} onValueChange={(value) => setName(value)} />
+          <FieldDescription>Your name is saved in this browser.</FieldDescription>
+        </Field>
+        <Dialog>
+          <DialogTrigger data-variant="solid" disabled={!name.trim()} className="self-start">
             Greet me
-          </Button>
-        </div>
+          </DialogTrigger>
+          <DialogBackdrop />
+          <DialogContent>
+            <div data-slot="stack">
+              <DialogTitle>Hi {name.trim()}</DialogTitle>
+              <DialogDescription>Nice to meet you.</DialogDescription>
+            </div>
+            <div data-slot="row">
+              <DialogClose data-variant="solid">Thanks</DialogClose>
+            </div>
+            <DialogClose aria-label="Close">
+              <XIcon aria-hidden="true" />
+            </DialogClose>
+          </DialogContent>
+        </Dialog>
       </Card>
 
       <Card>
-        <Tabs
-          tabs={[
-            { label: "Buttons", content: <ButtonRow /> },
-            { label: "About", content: <p className="text-sm">Swap this page for the real app.</p> },
-          ]}
-        />
+        <Tabs defaultValue="buttons">
+          <TabsList aria-label="Examples">
+            <TabsTab value="buttons">Buttons</TabsTab>
+            <TabsTab value="about">About</TabsTab>
+          </TabsList>
+          <TabsPanel value="buttons" className="flex flex-wrap gap-2 pt-4">
+            <Button data-variant="solid">Solid</Button>
+            <Button>Default</Button>
+            <Button data-variant="destructive">Destructive</Button>
+          </TabsPanel>
+          <TabsPanel value="about" className="pt-4">
+            Swap this page for the real app.
+          </TabsPanel>
+        </Tabs>
       </Card>
-
-      <Dialog open={open} onClose={() => setOpen(false)} title={`Hi ${name.trim()}`}>
-        <p className="text-sm text-zinc-600 dark:text-zinc-300">Nice to meet you.</p>
-        <div className="mt-6 flex justify-end">
-          <Button variant="secondary" onClick={() => setOpen(false)}>
-            Close
-          </Button>
-        </div>
-      </Dialog>
     </div>
   );
 };
-
-const ButtonRow = () => (
-  <div className="flex flex-wrap gap-2">
-    <Button>Primary</Button>
-    <Button variant="secondary">Secondary</Button>
-    <Button variant="ghost">Ghost</Button>
-    <Button variant="danger">Danger</Button>
-  </div>
-);
