@@ -6,3 +6,6 @@ A starting point for web apps made by Manhattan Cafe: Vite, React, TypeScript, T
 npm install
 npm run dev
 ```
+
+Run `npm run storybook` to browse the components.
+The published Storybook lives at `/<repo-name>/storybook/`.
